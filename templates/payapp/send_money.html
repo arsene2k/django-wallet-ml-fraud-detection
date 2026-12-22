@@ -1,0 +1,28 @@
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<head>
+    <title>Send Money</title>
+    <!-- Bootstrap 5 CDN for styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+<!-- Page title -->
+<h2 class="mb-4">Send Money</h2>
+
+<!-- Send money form -->
+<form method="post">
+    {% csrf_token %}  <!-- Protects the form against CSRF attacks -->
+    {{ form|crispy }}  <!-- Renders the form using crispy Bootstrap styling -->
+
+    <!-- Submit and back buttons -->
+    <button type="submit" class="btn btn-success mt-3">Send</button>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3 ms-2">Back to Dashboard</a>
+</form>
+
+<!-- Feedback messages (success, errors, etc.) -->
+{% for message in messages %}
+    <div class="alert alert-info mt-3">{{ message }}</div>
+{% endfor %}
+
+</body>

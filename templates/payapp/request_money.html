@@ -1,0 +1,31 @@
+{% load crispy_forms_filters %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>Request Money</title>
+    <!-- Bootstrap 5 for clean layout and styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+    <!-- Page heading -->
+    <h2 class="mb-4">Request Money</h2>
+
+    <!-- Request form starts here -->
+    <form method="post">
+        {% csrf_token %}  <!-- CSRF protection -->
+        {{ form|crispy }}  <!-- Render form with crispy Bootstrap styling -->
+
+        <!-- Submit and back buttons -->
+        <button type="submit" class="btn btn-warning mt-3">Request</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3 ms-2">Back to Dashboard</a>
+    </form>
+
+    <!-- Show success or error messages -->
+    {% for message in messages %}
+        <div class="alert alert-info mt-3">{{ message }}</div>
+    {% endfor %}
+
+</body>
+</html>
